@@ -38,7 +38,6 @@
 		EA0000000000000000000048 /* HomeKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000029 /* HomeKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		EA0000000000000000000049 /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000030 /* HealthKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		EA0000000000000000000050 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000031 /* MapKit.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
-		EA0000000000000000000051 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000008 /* LaunchScreen.storyboard */; };
 		EA0000000000000000000052 /* WebSensorCheck.html in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000009 /* WebSensorCheck.html */; };
 		EA0000000000000000000053 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000010 /* Localizable.strings */; };
 		EA0000000000000000000054 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000013 /* InfoPlist.strings */; };
@@ -46,6 +45,28 @@
 		EA0000000000000000000080 /* AppIcon60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000081 /* AppIcon60@3x.png */; };
 		EA0000000000000000000082 /* AppIcon76@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000083 /* AppIcon76@2x.png */; };
 		EA0000000000000000000084 /* AppIconPadPro@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000085 /* AppIconPadPro@2x.png */; };
+		EA0000000000000000000100 /* Launch320x568@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000101 /* Launch320x568@2x.png */; };
+		EA0000000000000000000102 /* Launch568x320@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000103 /* Launch568x320@2x.png */; };
+		EA0000000000000000000104 /* Launch375x667@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000105 /* Launch375x667@2x.png */; };
+		EA0000000000000000000106 /* Launch667x375@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000107 /* Launch667x375@2x.png */; };
+		EA0000000000000000000108 /* Launch414x736@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000109 /* Launch414x736@3x.png */; };
+		EA000000000000000000010A /* Launch736x414@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000010B /* Launch736x414@3x.png */; };
+		EA000000000000000000010C /* Launch375x812@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000010D /* Launch375x812@3x.png */; };
+		EA000000000000000000010E /* Launch812x375@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000010F /* Launch812x375@3x.png */; };
+		EA0000000000000000000110 /* Launch414x896@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000111 /* Launch414x896@2x.png */; };
+		EA0000000000000000000112 /* Launch414x896@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000113 /* Launch414x896@3x.png */; };
+		EA0000000000000000000114 /* Launch896x414@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000115 /* Launch896x414@2x.png */; };
+		EA0000000000000000000116 /* Launch896x414@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000117 /* Launch896x414@3x.png */; };
+		EA0000000000000000000118 /* Launch768x1024@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000119 /* Launch768x1024@2x.png */; };
+		EA000000000000000000011A /* Launch1024x768@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000011B /* Launch1024x768@2x.png */; };
+		EA000000000000000000011C /* Launch810x1080@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000011D /* Launch810x1080@2x.png */; };
+		EA000000000000000000011E /* Launch1080x810@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000011F /* Launch1080x810@2x.png */; };
+		EA0000000000000000000120 /* Launch834x1112@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000121 /* Launch834x1112@2x.png */; };
+		EA0000000000000000000122 /* Launch1112x834@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000123 /* Launch1112x834@2x.png */; };
+		EA0000000000000000000124 /* Launch834x1194@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000125 /* Launch834x1194@2x.png */; };
+		EA0000000000000000000126 /* Launch1194x834@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000127 /* Launch1194x834@2x.png */; };
+		EA0000000000000000000128 /* Launch1024x1366@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000129 /* Launch1024x1366@2x.png */; };
+		EA000000000000000000012A /* Launch1366x1024@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = EA000000000000000000012B /* Launch1366x1024@2x.png */; };
 		EA0000000000000000000086 /* SGArtworkDrawing.c in Sources */ = {isa = PBXBuildFile; fileRef = EA0000000000000000000087 /* SGArtworkDrawing.c */; };
 		EB0000000000000000001002 /* SGDreamSceneView.m in Sources */ = {isa = PBXBuildFile; fileRef = EB0000000000000000001001 /* SGDreamSceneView.m */; };
 		EB0000000000000000001004 /* SGDreamScene.c in Sources */ = {isa = PBXBuildFile; fileRef = EB0000000000000000001003 /* SGDreamScene.c */; };
@@ -80,7 +101,6 @@
 		EA0000000000000000000005 /* SGCheckController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SGCheckController.h"; sourceTree = "<group>"; };
 		EA0000000000000000000006 /* SGProbe.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SGProbe.h"; sourceTree = "<group>"; };
 		EA0000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
-		EA0000000000000000000008 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "LaunchScreen.storyboard"; sourceTree = "<group>"; };
 		EA0000000000000000000009 /* WebSensorCheck.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "WebSensorCheck.html"; sourceTree = "<group>"; };
 		EA0000000000000000000011 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		EA0000000000000000000012 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -110,6 +130,28 @@
 		EA0000000000000000000081 /* AppIcon60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon60@3x.png"; sourceTree = "<group>"; };
 		EA0000000000000000000083 /* AppIcon76@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIcon76@2x.png"; sourceTree = "<group>"; };
 		EA0000000000000000000085 /* AppIconPadPro@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppIconPadPro@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000101 /* Launch320x568@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch320x568@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000103 /* Launch568x320@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch568x320@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000105 /* Launch375x667@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch375x667@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000107 /* Launch667x375@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch667x375@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000109 /* Launch414x736@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch414x736@3x.png"; sourceTree = "<group>"; };
+		EA000000000000000000010B /* Launch736x414@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch736x414@3x.png"; sourceTree = "<group>"; };
+		EA000000000000000000010D /* Launch375x812@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch375x812@3x.png"; sourceTree = "<group>"; };
+		EA000000000000000000010F /* Launch812x375@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch812x375@3x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000111 /* Launch414x896@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch414x896@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000113 /* Launch414x896@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch414x896@3x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000115 /* Launch896x414@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch896x414@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000117 /* Launch896x414@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch896x414@3x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000119 /* Launch768x1024@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch768x1024@2x.png"; sourceTree = "<group>"; };
+		EA000000000000000000011B /* Launch1024x768@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1024x768@2x.png"; sourceTree = "<group>"; };
+		EA000000000000000000011D /* Launch810x1080@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch810x1080@2x.png"; sourceTree = "<group>"; };
+		EA000000000000000000011F /* Launch1080x810@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1080x810@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000121 /* Launch834x1112@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch834x1112@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000123 /* Launch1112x834@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1112x834@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000125 /* Launch834x1194@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch834x1194@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000127 /* Launch1194x834@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1194x834@2x.png"; sourceTree = "<group>"; };
+		EA0000000000000000000129 /* Launch1024x1366@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1024x1366@2x.png"; sourceTree = "<group>"; };
+		EA000000000000000000012B /* Launch1366x1024@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Launch1366x1024@2x.png"; sourceTree = "<group>"; };
 		EA0000000000000000000087 /* SGArtworkDrawing.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = SGArtworkDrawing.c; path = "../Shared/Artwork/SGArtworkDrawing.c"; sourceTree = "<group>"; };
 		EB0000000000000000001001 /* SGDreamSceneView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = "SGDreamSceneView.m"; path = "../Shared/SGDreamSceneView.m"; sourceTree = "<group>"; };
 		EB0000000000000000001003 /* SGDreamScene.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = "SGDreamScene.c"; path = "../Shared/Artwork/SGDreamScene.c"; sourceTree = "<group>"; };
@@ -184,7 +226,6 @@
 				EC0000000000000000000001 /* SGDashboardController.m */,
 				EA0000000000000000000006 /* SGProbe.h */,
 				EA0000000000000000000007 /* Info.plist */,
-				EA0000000000000000000008 /* LaunchScreen.storyboard */,
 				EA0000000000000000000056 /* Resources */,
 				EA0000000000000000000057 /* Frameworks */,
 				EA0000000000000000000058 /* Products */,
@@ -201,6 +242,28 @@
 				EA0000000000000000000081 /* AppIcon60@3x.png */,
 				EA0000000000000000000083 /* AppIcon76@2x.png */,
 				EA0000000000000000000085 /* AppIconPadPro@2x.png */,
+				EA0000000000000000000101 /* Launch320x568@2x.png */,
+				EA0000000000000000000103 /* Launch568x320@2x.png */,
+				EA0000000000000000000105 /* Launch375x667@2x.png */,
+				EA0000000000000000000107 /* Launch667x375@2x.png */,
+				EA0000000000000000000109 /* Launch414x736@3x.png */,
+				EA000000000000000000010B /* Launch736x414@3x.png */,
+				EA000000000000000000010D /* Launch375x812@3x.png */,
+				EA000000000000000000010F /* Launch812x375@3x.png */,
+				EA0000000000000000000111 /* Launch414x896@2x.png */,
+				EA0000000000000000000113 /* Launch414x896@3x.png */,
+				EA0000000000000000000115 /* Launch896x414@2x.png */,
+				EA0000000000000000000117 /* Launch896x414@3x.png */,
+				EA0000000000000000000119 /* Launch768x1024@2x.png */,
+				EA000000000000000000011B /* Launch1024x768@2x.png */,
+				EA000000000000000000011D /* Launch810x1080@2x.png */,
+				EA000000000000000000011F /* Launch1080x810@2x.png */,
+				EA0000000000000000000121 /* Launch834x1112@2x.png */,
+				EA0000000000000000000123 /* Launch1112x834@2x.png */,
+				EA0000000000000000000125 /* Launch834x1194@2x.png */,
+				EA0000000000000000000127 /* Launch1194x834@2x.png */,
+				EA0000000000000000000129 /* Launch1024x1366@2x.png */,
+				EA000000000000000000012B /* Launch1366x1024@2x.png */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -287,7 +350,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EA0000000000000000000051 /* LaunchScreen.storyboard in Resources */,
 				EA0000000000000000000052 /* WebSensorCheck.html in Resources */,
 				EA0000000000000000000053 /* Localizable.strings in Resources */,
 				EA0000000000000000000054 /* InfoPlist.strings in Resources */,
@@ -295,6 +357,28 @@
 				EA0000000000000000000080 /* AppIcon60@3x.png in Resources */,
 				EA0000000000000000000082 /* AppIcon76@2x.png in Resources */,
 				EA0000000000000000000084 /* AppIconPadPro@2x.png in Resources */,
+				EA0000000000000000000100 /* Launch320x568@2x.png in Resources */,
+				EA0000000000000000000102 /* Launch568x320@2x.png in Resources */,
+				EA0000000000000000000104 /* Launch375x667@2x.png in Resources */,
+				EA0000000000000000000106 /* Launch667x375@2x.png in Resources */,
+				EA0000000000000000000108 /* Launch414x736@3x.png in Resources */,
+				EA000000000000000000010A /* Launch736x414@3x.png in Resources */,
+				EA000000000000000000010C /* Launch375x812@3x.png in Resources */,
+				EA000000000000000000010E /* Launch812x375@3x.png in Resources */,
+				EA0000000000000000000110 /* Launch414x896@2x.png in Resources */,
+				EA0000000000000000000112 /* Launch414x896@3x.png in Resources */,
+				EA0000000000000000000114 /* Launch896x414@2x.png in Resources */,
+				EA0000000000000000000116 /* Launch896x414@3x.png in Resources */,
+				EA0000000000000000000118 /* Launch768x1024@2x.png in Resources */,
+				EA000000000000000000011A /* Launch1024x768@2x.png in Resources */,
+				EA000000000000000000011C /* Launch810x1080@2x.png in Resources */,
+				EA000000000000000000011E /* Launch1080x810@2x.png in Resources */,
+				EA0000000000000000000120 /* Launch834x1112@2x.png in Resources */,
+				EA0000000000000000000122 /* Launch1112x834@2x.png in Resources */,
+				EA0000000000000000000124 /* Launch834x1194@2x.png in Resources */,
+				EA0000000000000000000126 /* Launch1194x834@2x.png in Resources */,
+				EA0000000000000000000128 /* Launch1024x1366@2x.png in Resources */,
+				EA000000000000000000012A /* Launch1366x1024@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

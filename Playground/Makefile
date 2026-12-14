@@ -52,12 +52,9 @@ ReverieCheck_CFLAGS += -I../Shared -I../Tweak \
 ReverieCheck_RESOURCE_DIRS = Resources
 _REVERIE_CHECK_BUNDLE_IDENTIFIER ?= dev.torrekie.reverie.check
 _REVERIE_CHECK_RESOURCE_BUILD_DIR = $(THEOS_OBJ_DIR)/ios-$(_THEOS_TARGET_OS_DEPLOYMENT_VERSION)-$(_REVERIE_CHECK_BUNDLE_IDENTIFIER)
-_REVERIE_CHECK_LAUNCH_BUILD_DIR = $(THEOS_OBJ_DIR)/ios-$(_THEOS_TARGET_OS_DEPLOYMENT_VERSION)
 main.m_CFLAGS += -I"$(_THEOS_LOCAL_DATA_DIR)"
-ReverieCheck_RESOURCE_FILES = $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Info.plist $(_REVERIE_CHECK_LAUNCH_BUILD_DIR)/LaunchScreen.storyboardc
+ReverieCheck_RESOURCE_FILES = $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Info.plist
 ReverieCheck_CODESIGN_FLAGS = -S$(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Check.entitlements -I$(_REVERIE_CHECK_BUNDLE_IDENTIFIER)
-IBTOOL ?= xcrun --sdk iphoneos ibtool
-IBTOOL_SDK ?= $(ISYSROOT)
 
 include $(THEOS_MAKE_PATH)/application.mk
 
@@ -92,7 +89,7 @@ internal-package-check::
 	@echo 'Reverie Check is distributed as an IPA. Use make package in Playground.' >&2; exit 1
 endif
 
-before-all:: $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Info.plist $(_REVERIE_CHECK_LAUNCH_BUILD_DIR)/LaunchScreen.storyboardc $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Check.entitlements $(_THEOS_LOCAL_DATA_DIR)/SGCheckIdentity.h
+before-all:: $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Info.plist $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Check.entitlements $(_THEOS_LOCAL_DATA_DIR)/SGCheckIdentity.h
 
 # Make does not invalidate existing objects when a command-line variable changes.
 # Record the bundle identifier in the executable as well as its resources.
@@ -110,7 +107,3 @@ $(_REVERIE_CHECK_RESOURCE_BUILD_DIR)/Info.plist: Info.plist Makefile
 	@mkdir -p "$(@D)"
 	@sed -e 's#[$$](PRODUCT_BUNDLE_IDENTIFIER)#$(_REVERIE_CHECK_BUNDLE_IDENTIFIER)#' \
 	     -e 's#<key>MinimumOSVersion</key><string>[^<]*</string>#<key>MinimumOSVersion</key><string>$(_THEOS_TARGET_OS_DEPLOYMENT_VERSION)</string>#' "$<" > "$@"
-
-$(_REVERIE_CHECK_LAUNCH_BUILD_DIR)/LaunchScreen.storyboardc: LaunchScreen.storyboard
-	@mkdir -p "$(@D)"
-	@$(IBTOOL) --sdk "$(IBTOOL_SDK)" --compile "$@" "$<" --minimum-deployment-target "$(_THEOS_TARGET_OS_DEPLOYMENT_VERSION)" --target-device iphone --target-device ipad

@@ -10,7 +10,7 @@ In **Connection**, **Check question connection** checks the independent question
 
 Choose a check in **All checks**. View or request its system permission when needed, then tap Start. Stop or leaving the page ends live checks. Moving the app to the background also ends most live checks. Condition monitoring keeps its registration so you can read the same condition after changing settings. Visit monitoring receives an asynchronous stop request, and the app cannot confirm when it takes effect. A submitted offline movement-recording request cannot be cancelled here. The system can continue recording and retain its history. Some frameworks request permission as part of their operation. The Request permission action explains this and checks that require permission in advance explain it on their page.
 
-The interface and permission descriptions are available in English and Simplified Chinese. It uses Objective-C, ARC, and UIKit without scenes. The minimum deployment target is iOS 12; newer optional methods are selected by the methods/classes actually present. Building the launch screen requires Xcode's `ibtool`.
+The interface and permission descriptions are available in English and Simplified Chinese. It uses Objective-C, ARC, and UIKit without scenes. The app targets iOS 12 and checks for newer classes and methods at runtime.
 
 **Can apps see Reverie Check?** looks up only this app. First read the two results with protection off. Then hide Reverie Check in the app list settings and read again. A method that already reported no installation cannot establish that hiding worked.
 
@@ -375,7 +375,7 @@ The same SDK menu offers **First read check** and **Later loading check**. Save 
 
 For an offline build, set `REVERIE_BRANCH_ARCHIVE` to the official `Branch.zip` for the selected release, or `Branch_noidfa.zip` for the 1.45.0 build without IDFA. The Xcode build phase accepts the same archive path, `REVERIE_BRANCH_VERSION` and `REVERIE_BRANCH_VARIANT` settings. Both build systems verify the selected archive’s SHA-256 digest before embedding the framework.
 
-The default build targets arm64 on iOS 12 and later. The IPA contains the compiled launch screen and both localizations. Set `IBTOOL` and `IBTOOL_SDK` when selecting a different Interface Builder tool and its matching SDK. The local signature explicitly uses `dev.torrekie.reverie.check` as its CodeDirectory identifier, matching Info.plist and the sole `application-identifier` entitlement. It adds no platform, container-exemption, installation, or sensor-access entitlements. Use an installation method that accepts the local signature, or sign the IPA for your normal installation workflow.
+The default build targets arm64 on iOS 12 and later. The IPA includes both localizations. The system uses `UILaunchScreen` on iOS 14 and later. iOS 12 and 13 use the plain white PNGs listed in `Info.plist`. The local signature explicitly uses `dev.torrekie.reverie.check` as its CodeDirectory identifier, matching Info.plist and the sole `application-identifier` entitlement. It adds no platform, container-exemption, installation, or sensor-access entitlements. Use an installation method that accepts the local signature, or sign the IPA for your normal installation workflow.
 
 ### Apple development build
 

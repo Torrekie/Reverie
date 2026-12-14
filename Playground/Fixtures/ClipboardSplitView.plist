@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>ReverieWaitForForegroundWrite</key><true/>
-    <key>UILaunchStoryboardName</key><string>LaunchScreen</string>
+    <key>UILaunchScreen</key><dict/>
     <key>UISupportedInterfaceOrientations~ipad</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>

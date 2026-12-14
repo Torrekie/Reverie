@@ -1,6 +1,6 @@
 Package: dev.torrekie.reverie
 Name: Reverie
-Version: 0.1.0~alpha68
+Version: 1.0
 Architecture: iphoneos-arm
 Description: Choose what apps can learn from your device.
 Maintainer: Torrekie <31795847+Torrekie@users.noreply.github.com>

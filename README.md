@@ -2,19 +2,19 @@
 
 蝶梦是一个用于越狱 iOS 的隐私插件。你可以为不同应用选择原始读数、固定值或不提供读数。例如，给某个应用固定位置，让另一个应用只收到静音，同时让其他应用沿用默认设置。
 
-**项目仍在开发。** 蝶梦只处理已接入的读取方式。系统权限、硬件采集和应用已经保存的数据各自独立。即使应用显示了空白画面，相机也可能仍在工作。
+蝶梦只处理已接入的读取方式。系统权限、硬件采集和应用已经保存的数据各自独立。**即使应用显示了空白画面，相机也可能仍在工作。**
 
 [安装与设置](#安装与设置) · [构建](#构建) · [读数选项与限制](COMPATIBILITY.md) · [蝶梦检查](Playground/README.md) · [艺术资源](ARTWORK.md)
 
 ## 安装与设置
 
-使用与越狱布局匹配的软件包。设备需要兼容 MobileSubstrate 的插件加载器、PreferenceLoader 和 AltList。
+从 [GitHub Releases](https://github.com/Torrekie/Reverie/releases/latest) 下载与你的系统版本和越狱布局匹配的一个 deb。设备需要兼容 MobileSubstrate 的插件加载器、PreferenceLoader 和 AltList。
 
-| 系统 | 布局 | 软件包 |
+| 系统 | 布局 | 软件包文件名（`*` 代表版本号） |
 | --- | --- | --- |
-| iOS 12–13 | Rootful，旧版 arm64e ABI | `dev.torrekie.reverie.legacy` |
-| iOS 14 起 | Rootful | `dev.torrekie.reverie` |
-| iOS 15 起 | Rootless | `dev.torrekie.reverie` |
+| iOS 12–13 | Rootful，旧版 arm64e ABI | `dev.torrekie.reverie.legacy_*_iphoneos-arm.deb` |
+| iOS 14 起 | Rootful | `dev.torrekie.reverie_*_iphoneos-arm.deb` |
+| iOS 15 起 | Rootless | `dev.torrekie.reverie_*_iphoneos-arm64.deb` |
 
 1. 安装完整的 deb，打开 **设置 → 蝶梦**。保护总开关默认关闭。
 2. 在 **默认读数** 中设置通用规则。编辑数值后收起键盘即可保存。

@@ -6,8 +6,8 @@
     <key>CFBundleDisplayName</key><string>Reverie Check</string>
     <key>CFBundleExecutable</key><string>ReverieCheck</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>68</string>
-    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>69</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundleIcons</key><dict>
         <key>CFBundlePrimaryIcon</key><dict>
             <key>CFBundleIconFiles</key><array><string>AppIcon60</string></array>
@@ -21,7 +21,131 @@
     <key>MinimumOSVersion</key><string>12.0</string>
     <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
     <key>UILaunchScreen</key><dict/>
-    <key>UILaunchStoryboardName</key><string>LaunchScreen</string>
+    <!-- iOS 12 and 13 select a static image by screen size and orientation. -->
+    <key>UILaunchImages</key><array>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch320x568</string>
+            <key>UILaunchImageSize</key><string>{320, 568}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch568x320</string>
+            <key>UILaunchImageSize</key><string>{320, 568}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch375x667</string>
+            <key>UILaunchImageSize</key><string>{375, 667}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch667x375</string>
+            <key>UILaunchImageSize</key><string>{375, 667}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch414x736</string>
+            <key>UILaunchImageSize</key><string>{414, 736}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch736x414</string>
+            <key>UILaunchImageSize</key><string>{414, 736}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch375x812</string>
+            <key>UILaunchImageSize</key><string>{375, 812}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch812x375</string>
+            <key>UILaunchImageSize</key><string>{375, 812}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch414x896</string>
+            <key>UILaunchImageSize</key><string>{414, 896}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch896x414</string>
+            <key>UILaunchImageSize</key><string>{414, 896}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+    </array>
+    <key>UILaunchImages~ipad</key><array>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch768x1024</string>
+            <key>UILaunchImageSize</key><string>{768, 1024}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1024x768</string>
+            <key>UILaunchImageSize</key><string>{768, 1024}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch810x1080</string>
+            <key>UILaunchImageSize</key><string>{810, 1080}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1080x810</string>
+            <key>UILaunchImageSize</key><string>{810, 1080}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch834x1112</string>
+            <key>UILaunchImageSize</key><string>{834, 1112}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1112x834</string>
+            <key>UILaunchImageSize</key><string>{834, 1112}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch834x1194</string>
+            <key>UILaunchImageSize</key><string>{834, 1194}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1194x834</string>
+            <key>UILaunchImageSize</key><string>{834, 1194}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1024x1366</string>
+            <key>UILaunchImageSize</key><string>{1024, 1366}</string>
+            <key>UILaunchImageOrientation</key><string>Portrait</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+        <dict>
+            <key>UILaunchImageName</key><string>Launch1366x1024</string>
+            <key>UILaunchImageSize</key><string>{1024, 1366}</string>
+            <key>UILaunchImageOrientation</key><string>Landscape</string>
+            <key>UILaunchImageMinimumOSVersion</key><string>12.0</string>
+        </dict>
+    </array>
     <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
     <key>NSMotionUsageDescription</key><string>Show motion readings when you choose a motion check.</string>
     <key>NSLocationWhenInUseUsageDescription</key><string>Show location readings when you start a location check.</string>
