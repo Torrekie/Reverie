@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleName</key><string>Reverie Check</string>
+    <key>CFBundleDisplayName</key><string>Reverie Check</string>
+    <key>CFBundleExecutable</key><string>ReverieCheck</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>68</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleIcons</key><dict>
+        <key>CFBundlePrimaryIcon</key><dict>
+            <key>CFBundleIconFiles</key><array><string>AppIcon60</string></array>
+        </dict>
+    </dict>
+    <key>CFBundleIcons~ipad</key><dict>
+        <key>CFBundlePrimaryIcon</key><dict>
+            <key>CFBundleIconFiles</key><array><string>AppIcon76</string><string>AppIconPadPro</string></array>
+        </dict>
+    </dict>
+    <key>MinimumOSVersion</key><string>12.0</string>
+    <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+    <key>UILaunchScreen</key><dict/>
+    <key>UILaunchStoryboardName</key><string>LaunchScreen</string>
+    <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>NSMotionUsageDescription</key><string>Show motion readings when you choose a motion check.</string>
+    <key>NSLocationWhenInUseUsageDescription</key><string>Show location readings when you start a location check.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key><string>Check area events and significant location changes while the selected check is open.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Check microphone readings while the selected sound check is running.</string>
+    <key>NSScreenCaptureUsageDescription</key><string>Check screen sharing from this app, including short temporary recordings you choose to make.</string>
+    <key>NSCameraUsageDescription</key><string>Check camera frames while the selected camera check is running.</string>
+    <key>NSPhotoLibraryUsageDescription</key><string>Read the dedicated photos you create for the photo library check.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key><string>Save the two photos you create for the photo library check.</string>
+    <key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key><true/>
+    <key>LSApplicationQueriesSchemes</key><array><string>shortcuts</string></array>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>Look for nearby devices when you start a Bluetooth check.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key><string>Look for nearby devices when you start a Bluetooth check.</string>
+    <key>NFCReaderUsageDescription</key><string>Read a nearby tag when you start a tag check.</string>
+    <key>NSHomeKitUsageDescription</key><string>Show home accessory readings when you start a home check.</string>
+    <key>NSHealthShareUsageDescription</key><string>Show the latest saved heart-rate reading when you choose this check.</string>
+    <key>NSSensorKitUsageDescription</key><string>Read saved ambient light readings when you choose the research check.</string>
+    <key>NSSensorKitUsageDetail</key><dict>
+        <key>SRSensorUsageAmbientLightSensor</key><dict>
+            <key>Description</key><string>Show saved ambient light readings in the research check.</string>
+            <key>Required</key><false/>
+        </dict>
+    </dict>
+</dict></plist>

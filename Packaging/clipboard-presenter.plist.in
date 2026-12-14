@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.torrekie.reverie.clipboard-presenter</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>@PREFIX@/usr/libexec/ReverieClipboardPresenter</string>
+    </array>
+    <key>UserName</key>
+    <string>mobile</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>MachServices</key>
+    <dict>
+        <key>cy:dev.torrekie.reverie.clipboard-presenter</key>
+        <true/>
+    </dict>
+</dict>
+</plist>

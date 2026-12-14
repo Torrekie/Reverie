@@ -1,0 +1,6 @@
+"Reverie Clipboard Protection" = "蝶梦剪贴板保护";
+"Allow “%@” to read the clipboard automatically?" = "允许「%@」自动读取剪贴板吗？";
+"Tap a button to remember your choice for automatic reads until the app quits. Switching apps keeps your choice." = "轻点按钮后，蝶梦会记住你对自动读取的选择，直到这个 App 退出。切到后台再返回时，选择仍然有效。";
+"Your choice applies to this read. Reverie will ask again the next time it detects an automatic read by this app." = "你的选择仅适用于本次读取。下次检测到这个 App 自动读取剪贴板时，蝶梦会再次询问。";
+"Don’t Allow" = "不允许";
+"Allow" = "允许";

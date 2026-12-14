@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title></title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #ffffff;
+      --text: #1c1c1e;
+      --secondary: #54545a;
+      --separator: #d1d1d6;
+      --button: #005fbd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #1c1c1e;
+        --text: #f5f5f7;
+        --secondary: #c7c7cc;
+        --separator: #48484a;
+        --button: #0069d0;
+      }
+    }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: -apple-system-body;
+    }
+    main { max-width: 38em; margin: 0 auto; padding: 0 1rem 1rem; }
+    section { padding: 1rem 0; }
+    section + section { border-top: 1px solid var(--separator); }
+    .header { display: flex; align-items: center; justify-content: space-between; }
+    h2 { margin: 0; font-size: 1.125em; }
+    button {
+      min-height: 44px;
+      margin-left: 0.75rem;
+      padding: 0.4em 0.85em;
+      border: 0;
+      border-radius: 0.55em;
+      background: var(--button);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+    }
+    button:focus { outline: 3px solid #64aaff; outline-offset: 2px; }
+    .camera-size { display: flex; align-items: center; gap: 0.55em; margin-bottom: 0.65em; }
+    .camera-size select { min-height: 44px; font: inherit; }
+    .status { margin: 0.45em 0 0.7em; color: var(--secondary); }
+    .capture-preview { display: block; width: min(10rem, 100%); margin-top: 0.7em; }
+    dl { margin: 0; }
+    .reading { margin-top: 0.55em; }
+    dt { color: var(--secondary); }
+    dd { margin: 0.1em 0 0; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <main id="checks"></main>
+  <script>
+    'use strict';
+
+    const isChinese = window.reverieLanguage === 'zh-Hans';
+    const language = isChinese ? 'zh-Hans' : 'en';
+    document.documentElement.lang = language;
+    document.title = isChinese ? '网页读数' : 'Web page readings';
+
+    const strings = isChinese ? {
+      location: '定位', motion: '运动', orientation: '朝向',
+      start: '开始', stop: '停止', action: (verb, title) => verb + title + '检查',
+      ready: '点按「开始」读取数据。', stopped: '已停止。',
+      permission: '正在等待权限…', waiting: '正在等待读数…', reading: '正在接收读数。',
+      empty: '最新回调没有可用读数。', insecure: '网页当前无法在安全环境中读取此数据。',
+      unavailable: '本网页无法使用此接口。', failed: '无法开始读取。',
+      denied: '访问被拒绝。', permissionFailed: '无法请求访问权限。',
+      access: '网页权限', allowed: '已允许', notReported: '未报告',
+      locationUnavailable: '暂时无法确定位置。', timeout: '等待定位超时。', locationError: '无法取得位置。',
+      count: '有效读数', coordinates: '坐标', accuracy: '水平精度', altitude: '海拔', time: '读数时间',
+      acceleration: '加速度', gravity: '含重力的加速度', rotation: '旋转速率', angles: '朝向角度',
+      compass: '指南针方向', compassAccuracy: '指南针精度',
+      webCamera: '相机', webMicrophone: '麦克风',
+      cameraNote: '将镜头对准不含个人信息的物体，并移动物体。此检查最多读取 12 秒，不保存画面。',
+      microphoneNote: '请轻敲桌面或说一句话。此检查最多读取 12 秒，不保存或播放声音。',
+      trackCount: '收到的轨道', trackState: '上次读取的轨道状态', live: '正在接收', muted: '暂时静音', ended: '已结束',
+      requestedSize: '请求的尺寸', automaticSize: '自动', trackSize: '轨道报告的尺寸',
+      imageSize: '画面尺寸', latestPicture: '最近抽查', picture: '像素抽查', pictureChanged: '抽查画面有变化',
+      latestBlack: '黑色画面', latestNonBlack: '有非黑色像素',
+      black: '抽查像素均为黑色。', nonBlack: '抽查中发现非黑色像素。',
+      audioPeak: '抽样峰值', silent: '抽查的样本均为零。', nonzero: '抽查中发现非零样本。',
+      soundSignal: '声音抽查', yes: '有', no: '无',
+      noCaptureSamples: '检查已结束，未收到可检查的样本。', captureFinished: '检查已结束。',
+      streamReady: '已收到轨道，正在等待可检查的样本…',
+      playbackFailed: '无法读取视频播放画面。', pictureFailed: '无法读取画面的像素。',
+      meterUnavailable: '当前无法检查声音样本。'
+    } : {
+      location: 'Location', motion: 'Motion', orientation: 'Orientation',
+      start: 'Start', stop: 'Stop', action: (verb, title) => verb + ' ' + title.toLowerCase() + ' check',
+      ready: 'Tap Start to read data.', stopped: 'Stopped.',
+      permission: 'Waiting for permission…', waiting: 'Waiting for a reading…', reading: 'Receiving readings.',
+      empty: 'The latest callback contained no usable reading.', insecure: 'This page needs a secure context to read this data.',
+      unavailable: 'This reading method is unavailable on this page.', failed: 'Could not start reading.',
+      denied: 'Access was denied.', permissionFailed: 'Could not request permission.',
+      access: 'Site permission', allowed: 'Allowed', notReported: 'Not reported',
+      locationUnavailable: 'A location could not be determined right now.', timeout: 'The location request timed out.',
+      locationError: 'Could not determine a location.', count: 'Usable readings', coordinates: 'Coordinates',
+      accuracy: 'Horizontal accuracy', altitude: 'Altitude', time: 'Reading time',
+      acceleration: 'Acceleration', gravity: 'Acceleration with gravity', rotation: 'Rotation rate', angles: 'Orientation angles',
+      compass: 'Compass heading', compassAccuracy: 'Compass accuracy',
+      webCamera: 'Camera', webMicrophone: 'Microphone',
+      cameraNote: 'Point the camera at an object with no personal information and move it. This check runs for up to 12 seconds and keeps no video.',
+      microphoneNote: 'Tap a surface or say a few words. This check runs for up to 12 seconds and keeps or plays no sound.',
+      trackCount: 'Tracks received', trackState: 'Last track state', live: 'Live', muted: 'Muted', ended: 'Ended',
+      requestedSize: 'Requested size', automaticSize: 'Automatic', trackSize: 'Reported track size',
+      imageSize: 'Image size', latestPicture: 'Latest sample', picture: 'Pixel check', pictureChanged: 'Change in sampled picture',
+      latestBlack: 'Black picture', latestNonBlack: 'Nonblack pixels',
+      black: 'All sampled pixels were black.', nonBlack: 'Some sampled pixels were not black.',
+      audioPeak: 'Sampled peak', silent: 'All checked samples were zero.', nonzero: 'Some checked samples were nonzero.',
+      soundSignal: 'Sound check', yes: 'Yes', no: 'No',
+      noCaptureSamples: 'The check ended without a usable sample.', captureFinished: 'Check finished.',
+      streamReady: 'Track received. Waiting for samples…',
+      playbackFailed: 'Could not read the video playback.', pictureFailed: 'Could not read the video pixels.',
+      meterUnavailable: 'Sound samples could not be checked.'
+    };
+    const noValue = '—';
+    const xyz = ['x', 'y', 'z'];
+    const angularFields = ['alpha', 'beta', 'gamma'];
+    const angularNames = ['α', 'β', 'γ'];
+
+    function element(tag, parent, text) {
+      const child = document.createElement(tag);
+      if (text) child.textContent = text;
+      parent.appendChild(child);
+      return child;
+    }
+
+    function makeCheck(name, fields, startReading, note) {
+      const section = element('section', document.getElementById('checks'));
+      const header = element('div', section);
+      header.className = 'header';
+      const title = element('h2', header, strings[name]);
+      title.id = name + '-title';
+      section.setAttribute('aria-labelledby', title.id);
+      const button = element('button', header);
+      button.type = 'button';
+      const status = element('p', section, strings.ready);
+      status.className = 'status';
+      status.setAttribute('role', 'status');
+      if (note) element('p', section, note).className = 'status';
+
+      const rows = element('dl', section);
+      const outputs = {};
+      ['count'].concat(fields).forEach(field => {
+        const row = element('div', rows);
+        row.className = 'reading';
+        element('dt', row, strings[field]);
+        outputs[field] = element('dd', row, field === 'count' ? '0' : noValue);
+      });
+
+      const check = { name, section, button, status, fields, outputs, count: 0, values: {}, access: noValue,
+        active: false, generation: 0, cleanup: null, renderTimer: null };
+      labelButton(check);
+      button.addEventListener('click', event => {
+        if (!event.isTrusted) return;
+        if (check.active) finish(check, strings.stopped);
+        else begin(check, startReading);
+      });
+      return check;
+    }
+
+    function labelButton(check) {
+      const label = check.active ? strings.stop : strings.start;
+      check.button.textContent = label;
+      check.button.setAttribute('aria-label', strings.action(label, strings[check.name]));
+    }
+
+    function showStatus(check, text) {
+      if (check.status.textContent !== text) check.status.textContent = text;
+    }
+
+    function render(check) {
+      check.outputs.count.textContent = String(check.count);
+      check.fields.forEach(field => {
+        check.outputs[field].textContent = field === 'access' ? check.access : (check.values[field] || noValue);
+      });
+    }
+
+    function finish(check, status) {
+      check.active = false;
+      check.generation++;
+      if (check.cleanup) {
+        check.cleanup();
+        check.cleanup = null;
+      }
+      if (check.renderTimer !== null) {
+        clearTimeout(check.renderTimer);
+        check.renderTimer = null;
+        render(check);
+      }
+      labelButton(check);
+      showStatus(check, status);
+    }
+
+    function begin(check, startReading) {
+      check.active = true;
+      check.count = 0;
+      check.values = {};
+      check.access = noValue;
+      const generation = ++check.generation;
+      const current = () => check.active && check.generation === generation;
+      render(check);
+      labelButton(check);
+      if (window.isSecureContext === false) {
+        finish(check, strings.insecure);
+        return;
+      }
+      startReading(check, current);
+    }
+
+    function receive(check, values) {
+      if (!values) {
+        showStatus(check, strings.empty);
+        return;
+      }
+      check.count++;
+      check.values = values;
+      showStatus(check, strings.reading);
+      if (check.count === 1) render(check);
+      else if (check.renderTimer === null) {
+        check.renderTimer = setTimeout(() => {
+          check.renderTimer = null;
+          render(check);
+        }, 200);
+      }
+    }
+
+    function scalar(value, precision, unit) {
+      return Number.isFinite(value) ? value.toFixed(precision) + ' ' + unit : noValue;
+    }
+
+    function vector(values, keys, labels, unit) {
+      if (!values || !keys.some(key => Number.isFinite(values[key]))) return null;
+      return keys.map((key, index) => labels[index] + ' ' +
+        (Number.isFinite(values[key]) ? values[key].toFixed(3) : noValue)).join(' / ') + ' ' + unit;
+    }
+
+    function locationReading(position) {
+      const coordinates = position && position.coords;
+      if (!coordinates || !Number.isFinite(coordinates.latitude) || !Number.isFinite(coordinates.longitude) ||
+          Math.abs(coordinates.latitude) > 90 || Math.abs(coordinates.longitude) > 180) return null;
+      const date = new Date(position.timestamp);
+      return {
+        coordinates: coordinates.latitude.toFixed(6) + ', ' + coordinates.longitude.toFixed(6),
+        accuracy: coordinates.accuracy >= 0 ? scalar(coordinates.accuracy, 1, 'm') : noValue,
+        altitude: scalar(coordinates.altitude, 1, 'm'),
+        time: Number.isFinite(position.timestamp) && Number.isFinite(date.getTime()) ? date.toLocaleString(language) : noValue
+      };
+    }
+
+    function motionReading(event) {
+      const acceleration = vector(event.acceleration, xyz, xyz, 'm/s²');
+      const gravity = vector(event.accelerationIncludingGravity, xyz, xyz, 'm/s²');
+      const rotation = vector(event.rotationRate, angularFields, angularNames, '°/s');
+      return acceleration || gravity || rotation ? { acceleration, gravity, rotation } : null;
+    }
+
+    function orientationReading(event) {
+      const angles = vector(event, angularFields, angularNames, '°');
+      const heading = event.webkitCompassHeading;
+      const accuracy = event.webkitCompassAccuracy;
+      const compass = Number.isFinite(heading) && heading >= 0 && !(Number.isFinite(accuracy) && accuracy < 0)
+        ? scalar(heading, 2, '°') : null;
+      return angles || compass ? {
+        angles, compass, compassAccuracy: compass && accuracy >= 0 ? scalar(accuracy, 2, '°') : noValue
+      } : null;
+    }
+
+    function startLocation(check, current) {
+      try {
+        const service = navigator.geolocation;
+        if (!service || typeof service.watchPosition !== 'function' || typeof service.clearWatch !== 'function') {
+          finish(check, strings.unavailable);
+          return;
+        }
+        showStatus(check, strings.waiting);
+        const watch = service.watchPosition(position => {
+          if (current()) receive(check, locationReading(position));
+        }, error => {
+          if (!current()) return;
+          if (error.code === 1) finish(check, strings.denied);
+          else showStatus(check, error.code === 2 ? strings.locationUnavailable :
+            error.code === 3 ? strings.timeout : strings.locationError);
+        }, { maximumAge: 0, timeout: 15000, enableHighAccuracy: true });
+        check.cleanup = () => service.clearWatch(watch);
+      } catch (_) {
+        finish(check, strings.failed);
+      }
+    }
+
+    function startEvents(check, current, type, EventClass, read) {
+      if (typeof EventClass !== 'function') {
+        finish(check, strings.unavailable);
+        return;
+      }
+      const subscribe = () => {
+        const listener = event => {
+          if (current()) receive(check, read(event));
+        };
+        window.addEventListener(type, listener);
+        check.cleanup = () => window.removeEventListener(type, listener);
+        showStatus(check, strings.waiting);
+      };
+
+      if (typeof EventClass.requestPermission !== 'function') {
+        check.access = strings.notReported;
+        render(check);
+        subscribe();
+        return;
+      }
+      showStatus(check, strings.permission);
+      // Call synchronously from the button action, while WebKit has a user gesture.
+      try {
+        EventClass.requestPermission().then(result => {
+          if (!current()) return;
+          if (result === 'granted') {
+            check.access = strings.allowed;
+            render(check);
+            subscribe();
+          } else {
+            finish(check, result === 'denied' ? strings.denied : strings.permissionFailed);
+          }
+        }, () => {
+          if (current()) finish(check, strings.permissionFailed);
+        });
+      } catch (_) {
+        finish(check, strings.permissionFailed);
+      }
+    }
+
+    function sampleCamera(check, preview) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 9;
+      const context = canvas.getContext('2d');
+      if (!context) return null;
+      context.imageSmoothingEnabled = false;
+      let lastTime = -1;
+      let previous = null;
+      let sawNonBlack = false;
+      let sawChange = false;
+      return () => {
+        if (preview.paused || preview.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+            !preview.videoWidth || !preview.videoHeight || preview.currentTime === lastTime) return false;
+        lastTime = preview.currentTime;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(preview, 0, 0, canvas.width, canvas.height);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        if (pixels.some((value, index) => index % 4 === 3 && value !== 255)) return false;
+        const nonBlack = pixels.some((value, index) => index % 4 !== 3 && value > 4);
+        sawNonBlack = sawNonBlack || nonBlack;
+        if (previous && !sawChange) {
+          sawChange = pixels.some((value, index) => index % 4 !== 3 && Math.abs(value - previous[index]) > 4);
+        }
+        previous = pixels;
+        check.values.imageSize = preview.videoWidth + ' × ' + preview.videoHeight;
+        check.values.latestPicture = nonBlack ? strings.latestNonBlack : strings.latestBlack;
+        check.values.picture = sawNonBlack ? strings.nonBlack : strings.black;
+        check.values.pictureChanged = sawChange ? strings.yes : strings.no;
+        return true;
+      };
+    }
+
+    function sampleMicrophone(check, audio, analyser, stream) {
+      const source = audio.createMediaStreamSource(stream);
+      source.connect(analyser);
+      const samples = new Float32Array(analyser.fftSize);
+      let lastTime = audio.currentTime;
+      let peak = 0;
+      return () => {
+        if (audio.state !== 'running' || audio.currentTime - lastTime < samples.length / audio.sampleRate) return false;
+        lastTime = audio.currentTime;
+        analyser.getFloatTimeDomainData(samples);
+        let windowPeak = 0;
+        for (let index = 0; index < samples.length; index++) {
+          if (!Number.isFinite(samples[index])) return false;
+          windowPeak = Math.max(windowPeak, Math.abs(samples[index]));
+        }
+        peak = Math.max(peak, windowPeak);
+        check.values.audioPeak = peak.toLocaleString(language, { maximumSignificantDigits: 3 });
+        check.values.soundSignal = peak === 0 ? strings.silent : strings.nonzero;
+        return true;
+      };
+    }
+
+    const cameraSizes = [[1280, 720], [1920, 1080]];
+    let activeCapture = null;
+    function startCapture(check, current, useCamera) {
+      const devices = navigator.mediaDevices;
+      if (!devices || typeof devices.getUserMedia !== 'function') {
+        finish(check, strings.unavailable);
+        return;
+      }
+      if (activeCapture) finish(activeCapture, strings.stopped);
+      activeCapture = check;
+      const size = useCamera ? cameraSizes[check.sizeControl.value] : null;
+      const video = size ? { width: { exact: size[0] }, height: { exact: size[1] } } : useCamera;
+      if (useCamera) check.sizeControl.disabled = true;
+      let stream = null;
+      let preview = null;
+      let audio = null;
+      let analyser = null;
+      let audioUnavailable = false;
+      let timer = null;
+      let deadline = null;
+      check.cleanup = () => {
+        clearInterval(timer);
+        clearTimeout(deadline);
+        if (stream) stream.getTracks().forEach(track => track.stop());
+        if (preview) {
+          preview.pause();
+          preview.srcObject = null;
+          preview.remove();
+        }
+        if (audio && audio.state !== 'closed') audio.close().catch(() => {});
+        if (useCamera) check.sizeControl.disabled = false;
+        activeCapture = null;
+      };
+
+      function requestFailed(error) {
+        if (!current()) return;
+        const name = error && error.name;
+        const status = name === 'NotAllowedError' ? strings.denied : strings.failed;
+        finish(check, name ? status + ' (' + name + ')' : status);
+      }
+
+      showStatus(check, strings.permission);
+      let request;
+      try {
+        request = devices.getUserMedia({ video, audio: !useCamera });
+      } catch (error) {
+        requestFailed(error);
+        return;
+      }
+      if (!useCamera) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (typeof AudioContext === 'function') {
+          try {
+            audio = new AudioContext();
+            analyser = audio.createAnalyser();
+            if (typeof analyser.getFloatTimeDomainData === 'function') {
+              // Resume from the trusted tap while the capture request is pending.
+              audio.resume().catch(() => {
+                audioUnavailable = true;
+                if (current() && stream) finish(check, strings.meterUnavailable);
+              });
+            } else audioUnavailable = true;
+          } catch (_) {
+            audioUnavailable = true;
+          }
+        } else audioUnavailable = true;
+      }
+
+      request.then(result => {
+        if (!current()) {
+          result.getTracks().forEach(track => track.stop());
+          return;
+        }
+        stream = result;
+        const tracks = useCamera ? stream.getVideoTracks() : stream.getAudioTracks();
+        const track = tracks[0];
+        check.access = strings.allowed;
+        check.values.trackCount = String(tracks.length);
+        if (!track) {
+          render(check);
+          finish(check, strings.noCaptureSamples);
+          return;
+        }
+        const updateTrack = () => {
+          check.values.trackState = strings[track.readyState === 'ended' ? 'ended' : (track.muted ? 'muted' : 'live')];
+          if (useCamera && typeof track.getSettings === 'function') {
+            const settings = track.getSettings();
+            if (settings.width && settings.height) check.values.trackSize = settings.width + ' × ' + settings.height;
+          }
+        };
+        updateTrack();
+        render(check);
+        showStatus(check, strings.streamReady);
+        const samplingError = useCamera ? strings.pictureFailed : strings.meterUnavailable;
+        let sample;
+        try {
+          if (useCamera) {
+            preview = document.createElement('video');
+            if (!('srcObject' in preview)) {
+              finish(check, strings.playbackFailed);
+              return;
+            }
+            preview.className = 'capture-preview';
+            preview.muted = true;
+            preview.setAttribute('playsinline', '');
+            preview.setAttribute('aria-hidden', 'true');
+            check.section.insertBefore(preview, check.section.querySelector('dl'));
+            preview.srcObject = stream;
+            sample = sampleCamera(check, preview);
+            preview.play().catch(() => {
+              if (current()) finish(check, strings.playbackFailed);
+            });
+          } else if (!audioUnavailable) sample = sampleMicrophone(check, audio, analyser, stream);
+        } catch (_) {
+          finish(check, samplingError);
+          return;
+        }
+        if (!sample) {
+          finish(check, samplingError);
+          return;
+        }
+        timer = setInterval(() => {
+          if (!current()) return;
+          updateTrack();
+          if (track.readyState === 'ended') {
+            render(check);
+            finish(check, check.count ? strings.captureFinished : strings.noCaptureSamples);
+            return;
+          }
+          try {
+            if (!track.muted && sample()) receive(check, check.values);
+            else render(check);
+          } catch (_) {
+            finish(check, samplingError);
+          }
+        }, 250);
+        deadline = setTimeout(() => {
+          if (current()) finish(check, check.count ? strings.captureFinished : strings.noCaptureSamples);
+        }, 12000);
+      }, requestFailed);
+    }
+
+    const checks = [
+      makeCheck('location', ['coordinates', 'accuracy', 'altitude', 'time'], startLocation),
+      makeCheck('motion', ['access', 'acceleration', 'gravity', 'rotation'], (check, current) =>
+        startEvents(check, current, 'devicemotion', window.DeviceMotionEvent, motionReading)),
+      makeCheck('orientation', ['access', 'angles', 'compass', 'compassAccuracy'], (check, current) =>
+        startEvents(check, current, 'deviceorientation', window.DeviceOrientationEvent, orientationReading)),
+      makeCheck('webCamera', ['access', 'trackCount', 'trackState', 'trackSize', 'imageSize', 'latestPicture', 'picture', 'pictureChanged'],
+        (check, current) => startCapture(check, current, true), strings.cameraNote),
+      makeCheck('webMicrophone', ['access', 'trackCount', 'trackState', 'audioPeak', 'soundSignal'],
+        (check, current) => startCapture(check, current, false), strings.microphoneNote)
+    ];
+    const cameraCheck = checks.find(check => check.name === 'webCamera');
+    const sizeLabel = document.createElement('label');
+    sizeLabel.className = 'camera-size';
+    sizeLabel.textContent = strings.requestedSize;
+    cameraCheck.section.insertBefore(sizeLabel, cameraCheck.section.querySelector('dl'));
+    cameraCheck.sizeControl = element('select', sizeLabel);
+    element('option', cameraCheck.sizeControl, strings.automaticSize).value = '';
+    cameraSizes.forEach((size, index) => {
+      element('option', cameraCheck.sizeControl, size.join(' × ')).value = String(index);
+    });
+    window.stopWebSensorChecks = function () {
+      checks.forEach(check => {
+        if (check.active) finish(check, strings.stopped);
+      });
+    };
+    window.addEventListener('pagehide', window.stopWebSensorChecks);
+  </script>
+</body>
+</html>

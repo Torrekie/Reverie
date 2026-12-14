@@ -1,0 +1,9 @@
+Package: dev.torrekie.reverie
+Name: Reverie
+Version: 0.1.0~alpha68
+Architecture: iphoneos-arm
+Description: Choose what apps can learn from your device.
+Maintainer: Torrekie <31795847+Torrekie@users.noreply.github.com>
+Author: Torrekie <31795847+Torrekie@users.noreply.github.com>
+Section: Tweaks
+Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.opa334.altlist, ws.hbang.common (>= 1.17.1)

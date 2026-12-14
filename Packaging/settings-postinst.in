@@ -1,0 +1,12 @@
+
+if [ "$1" = configure ]; then
+    hbprefs=@PREFIX@/usr/bin/hbprefs
+    domain=dev.torrekie.reverie.settings
+    # Settings checks this independent key when the domain has no saved rules.
+    "$hbprefs" write "$domain" settingsDomainVersion -string 1
+    version=$("$hbprefs" read "$domain" settingsDomainVersion)
+    if [ "$version" != 1 ]; then
+        echo "Could not verify the Reverie settings domain." >&2
+        exit 1
+    fi
+fi

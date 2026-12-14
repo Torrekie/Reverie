@@ -1,0 +1,16 @@
+"CFBundleDisplayName" = "蝶梦检查";
+"NSMotionUsageDescription" = "选择运动检查时，显示设备的运动读数。";
+"NSLocationWhenInUseUsageDescription" = "开始位置检查时，显示设备的位置读数。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "检查页面打开时，读取区域事件和显著位置变化；离开页面后停止检查。";
+"NSMicrophoneUsageDescription" = "声音检查进行期间，读取麦克风数据。";
+"NSScreenCaptureUsageDescription" = "检查本 App 的屏幕共享，包括你主动开始的临时短录制。";
+"NSCameraUsageDescription" = "相机检查进行期间，读取相机画面。";
+"NSPhotoLibraryUsageDescription" = "读取你为相册检查创建的专用照片。";
+"NSPhotoLibraryAddUsageDescription" = "将你创建的两张检查照片保存到相册。";
+"NSBluetoothAlwaysUsageDescription" = "开始蓝牙检查时，查找附近的设备。";
+"NSBluetoothPeripheralUsageDescription" = "开始蓝牙检查时，查找附近的设备。";
+"NFCReaderUsageDescription" = "开始标签检查时，读取附近的标签。";
+"NSHomeKitUsageDescription" = "开始家庭检查时，显示家庭配件的读数。";
+"NSHealthShareUsageDescription" = "选择心率检查时，显示最近一条已保存的心率。";
+"NSSensorKitUsageDescription" = "选择研究数据检查时，读取已保存的环境光读数。";
+"SRSensorUsageAmbientLightSensor" = "在研究数据检查中显示已保存的环境光读数。";

@@ -1,0 +1,6 @@
+"Reverie Clipboard Protection" = "Reverie Clipboard Protection";
+"Allow “%@” to read the clipboard automatically?" = "Allow “%@” to read the clipboard automatically?";
+"Tap a button to remember your choice for automatic reads until the app quits. Switching apps keeps your choice." = "Tap a button to remember your choice for automatic reads until the app quits. Switching apps keeps your choice.";
+"Your choice applies to this read. Reverie will ask again the next time it detects an automatic read by this app." = "Your choice applies to this read. Reverie will ask again the next time it detects an automatic read by this app.";
+"Don’t Allow" = "Don’t Allow";
+"Allow" = "Allow";

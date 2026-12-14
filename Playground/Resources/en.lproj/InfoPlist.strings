@@ -1,0 +1,16 @@
+"CFBundleDisplayName" = "Reverie Check";
+"NSMotionUsageDescription" = "Show motion readings when you choose a motion check.";
+"NSLocationWhenInUseUsageDescription" = "Show location readings when you start a location check.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Check area events and significant location changes while the selected check is open.";
+"NSMicrophoneUsageDescription" = "Check microphone readings while the selected sound check is running.";
+"NSScreenCaptureUsageDescription" = "Check screen sharing from this app, including short temporary recordings you choose to make.";
+"NSCameraUsageDescription" = "Check camera frames while the selected camera check is running.";
+"NSPhotoLibraryUsageDescription" = "Read the dedicated photos you create for the photo library check.";
+"NSPhotoLibraryAddUsageDescription" = "Save the two photos you create for the photo library check.";
+"NSBluetoothAlwaysUsageDescription" = "Look for nearby devices when you start a Bluetooth check.";
+"NSBluetoothPeripheralUsageDescription" = "Look for nearby devices when you start a Bluetooth check.";
+"NFCReaderUsageDescription" = "Read a nearby tag when you start a tag check.";
+"NSHomeKitUsageDescription" = "Show home accessory readings when you start a home check.";
+"NSHealthShareUsageDescription" = "Show the latest saved heart-rate reading when you choose this check.";
+"NSSensorKitUsageDescription" = "Read saved ambient light readings when you choose the research check.";
+"SRSensorUsageAmbientLightSensor" = "Show saved ambient light readings in the research check.";

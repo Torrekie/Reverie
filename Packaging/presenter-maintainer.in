@@ -1,0 +1,112 @@
+
+id=dev.torrekie.reverie.clipboard-presenter
+job=system/$id
+base=@PREFIX@/Library/Reverie
+template=$base/$id.plist
+receipt=$base/.clipboard-presenter-installed
+active=@PREFIX@/Library/LaunchDaemons/$id.plist
+
+fail() { echo "$*" >&2; exit 1; }
+exists() { [ -e "$1" ] || [ -L "$1" ]; }
+
+# The package keeps its pristine template separate from the two hard links
+# created at registration. Identical bytes alone do not establish ownership.
+our_receipt() {
+    [ -f "$receipt" ] && [ ! -L "$receipt" ] && cmp -s "$template" "$receipt"
+}
+our_plist() {
+    our_receipt && [ -f "$active" ] && [ ! -L "$active" ] && [ "$active" -ef "$receipt" ]
+}
+
+job_loaded() {
+    if description=$(launchctl print "$job" 2>/dev/null); then
+        path=$(printf '%s\n' "$description" | sed -n 's/^[[:space:]]*path = //p' | head -n 1)
+        [ -n "$path" ] && [ "$path" -ef "$active" ] || fail "$job is registered from a different or unknown plist"
+        return 0
+    else
+        status=$?
+    fi
+    [ "$status" -eq 113 ] && return 1
+    # Some rootless launchctl builds return EINVAL for a registered job's print.
+    # list omits its plist path, so require both our receipt and job definition.
+    if [ "$status" -eq 22 ] && our_plist; then
+        description=$(launchctl list "$id") || fail "Cannot identify the registered $job"
+        printf '%s\n' "$description" | sed 's/^[[:space:]]*//' | \
+            grep -Fxq '"Program" = "@PREFIX@/usr/libexec/ReverieClipboardPresenter";' || \
+            fail "$job has a different program"
+        printf '%s\n' "$description" | sed 's/^[[:space:]]*//' | \
+            grep -Fq '"cy:dev.torrekie.reverie.clipboard-presenter" = ' || \
+            fail "$job has a different Mach service"
+        return 0
+    fi
+    echo "launchctl print $job failed ($status)" >&2
+    exit "$status"
+}
+
+unregister() {
+    # No receipt is the normal state on an unconfirmed system. An upgrade
+    # from the old package runs its own prerm and dpkg removes its shipped plist.
+    if ! exists "$receipt"; then return 0; fi
+    our_receipt || fail "Leaving modified registration at $receipt"
+    if exists "$active"; then
+        our_plist || fail "Leaving unrelated or modified plist at $active"
+        if job_loaded; then
+            status=0
+            launchctl bootout "$job" || status=$?
+            [ "$status" -eq 0 ] || [ "$status" -eq 36 ] || exit "$status"
+            remaining=10
+            while job_loaded; do
+                if [ "$remaining" -eq 0 ]; then
+                    echo "Timed out waiting for launchd to remove $job" >&2
+                    exit 36
+                fi
+                sleep 1
+                remaining=$((remaining - 1))
+            done
+        fi
+        rm "$active"
+    elif job_loaded; then
+        fail "Leaving a loaded job whose plist is missing: $job"
+    fi
+    rm "$receipt"
+}
+
+register() {
+    if exists "$active"; then
+        our_plist || fail "Leaving unrelated or modified plist at $active"
+        if job_loaded; then return 0; fi
+    else
+        if job_loaded; then fail "Leaving pre-existing registration for $job"; fi
+        if exists "$receipt"; then
+            our_receipt || fail "Leaving modified registration at $receipt"
+        else
+            temp=$(mktemp "$base/.clipboard-registration.XXXXXX")
+            trap 'rm -f "$temp"' 0
+            cp "$template" "$temp"
+            chmod 644 "$temp"
+            ln "$temp" "$receipt"
+            rm "$temp"
+            trap - 0
+        fi
+        # No replacement when this path is already present.
+        ln "$receipt" "$active"
+    fi
+    if launchctl bootstrap system "$active"; then return 0; else bootstrap_status=$?; fi
+    if ! job_loaded; then unregister; fi
+    exit "$bootstrap_status"
+}
+
+case "@SCRIPT@:$1" in
+    postinst:configure|postinst:abort-upgrade|postinst:abort-remove|postinst:abort-deconfigure)
+        if @PREFIX@/usr/libexec/ReverieClipboardPresenter --supports-clipboard-prompt; then
+            register
+        else
+            status=$?
+            if [ "$status" -eq 3 ]; then unregister; else
+                echo "Clipboard presenter capability probe failed ($status)" >&2
+                exit "$status"
+            fi
+        fi
+        ;;
+    prerm:remove|prerm:upgrade|prerm:deconfigure) unregister ;;
+esac

@@ -1,0 +1,15 @@
+.theos/
+packages/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.deb
+*.ipa
+*.tipa
+*.dSYM/
+*.mobileprovision
+*.p12
+*.p8
+.env
+.DS_Store
