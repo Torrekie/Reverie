@@ -8,7 +8,7 @@
 
 ## 安装与设置
 
-使用与越狱布局匹配的软件包。设备需要兼容 MobileSubstrate 的插件加载器、PreferenceLoader、AltList 和 Cephei。
+使用与越狱布局匹配的软件包。设备需要兼容 MobileSubstrate 的插件加载器、PreferenceLoader 和 AltList。
 
 | 系统 | 布局 | 软件包 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@
 
 ## 构建
 
-需要 GNU Make、Theos、iOS SDK、MobileSubstrate 头文件、AltList 和 Cephei 的开发文件。设置面板还需要 Preferences 私有框架的头文件和链接描述。配置好相应布局的依赖后，在仓库根目录选择一条命令。
+需要 GNU Make、Theos、iOS SDK、MobileSubstrate 头文件和 AltList 开发文件。设置面板还需要 Preferences 私有框架的头文件和链接描述。配置好相应布局的依赖后，在仓库根目录选择一条命令。
 
 ```sh
 # Rootful，iOS 14 起

@@ -26,9 +26,15 @@
 - **相机与录音**。读取结果和实际采集状态可能不同。不同拍摄格式、预览、录制、缓存和导出需要分别确认。请同时留意系统的相机与麦克风指示。
 - **Swift**。项目使用 ARC Objective-C 和 C。Swift 调用经过同一个已支持的 C 函数或 Objective-C 方法时可以沿用对应规则。独立的 Swift 实现、原始 IOKit 和 IOHID 读数没有统一覆盖保证。
 
+## 设置的保存与读取
+
+升级沿用 `dev.torrekie.reverie.settings` 中的 `configuration`。安装时只写入并核对初始化标记，保留已有规则。设置面板通过 Core Foundation 保存配置，同步成功后通知已加载的进程重读。
+
+应用读取共享偏好时，只有同一份快照含有初始化标记且没有配置键，才表示尚未设置或已清空规则。读不到有效配置时，已收到规则的应用保留上次读数设置，设置面板会阻止覆盖。
+
 ## 构建依赖
 
-加载器、传感器库和设置面板都包含 arm64 与 arm64e 切片。询问服务单独使用 arm64。系统「设置」以 arm64e 运行时，面板和它的依赖也需要兼容的 arm64e 切片。Rootful 需要 Cephei 1.17.1 或更新版本，Rootless 需要 2.0 或更新版本。
+加载器、传感器库和设置面板都包含 arm64 与 arm64e 切片。询问服务单独使用 arm64。系统「设置」以 arm64e 运行时，面板和它的依赖也需要兼容的 arm64e 切片。
 
 - 若 AltList 不在 Theos 默认目录，设置 `REVERIE_ALT_LIST_PATH`，指向包含 `AltList.framework` 的目录。框架应提供头文件及适用的链接描述或二进制文件。
 - 若编译 SDK 与私有框架来源不同，分别设置 `TARGET_PRIVATE_FRAMEWORK_PATH` 和 `TARGET_PRIVATE_FRAMEWORK_INCLUDE_PATH`。
@@ -36,7 +42,7 @@
 
 ## 旧版 arm64e 构建
 
-iOS 12–13 使用旧版 arm64e ABI。仅把新版工具链的部署目标改为 12.0 无法保证生成这种切片。准备支持旧 ABI 的编译器和链接器，以及相应的 AltList 和 Cephei 开发文件。旧版包和普通 Rootful 包安装到相同路径，不能同时安装。
+iOS 12–13 使用旧版 arm64e ABI。仅把新版工具链的部署目标改为 12.0 无法保证生成这种切片。准备支持旧 ABI 的编译器和链接器，以及相应的 AltList 开发文件。旧版包和普通 Rootful 包安装到相同路径，不能同时安装。
 
 下面的示例使用 iOS 13.7 链接库和 16.5 头文件。`legacy_tools` 是含 `clang`、`clang++` 和 `ld` 的目录，`legacy_frameworks` 是含旧 ABI 版 `AltList.framework` 的目录。
 

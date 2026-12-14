@@ -51,13 +51,11 @@ endif
 TWEAK_NAME = Reverie
 REVERIE_CLIPBOARD_PATH_FLAGS = -DSG_CLIPBOARD_RESOURCES_PATH='"$(THEOS_PACKAGE_INSTALL_PREFIX)/Library/PreferenceBundles/ReveriePreferences.bundle"'
 export REVERIE_CLIPBOARD_PATH_FLAGS
-REVERIE_CONFIGURATION_PATH_FLAGS = -DSG_CEPHEI_FRAMEWORK_PATH='"$(THEOS_PACKAGE_INSTALL_PREFIX)/Library/Frameworks/Cephei.framework/Cephei"'
-export REVERIE_CONFIGURATION_PATH_FLAGS
 Reverie_FILES = Tweak/SGRuntime.m Tweak/SGLegacyWebContent.m Tweak/SGWebMediaHost.m Shared/SGConfiguration.m Shared/SGProcessScope.c Shared/SGClipboardConsentSession.m \
                 Shared/SGClipboardCapability.m Shared/SGBranchClipboardReader.m Shared/SGFunctionRange.m Shared/SGFirebaseClipboardReader.m Shared/SGClipboardRepresentation.m Shared/SGNetworkReadingImage.m \
                 Shared/SGClipboardPeerIdentity.m Shared/SGClipboardMach.m Tweak/SGClipboardPromptClient.m
 Reverie_FRAMEWORKS = Foundation CoreFoundation
-Reverie_CFLAGS += -fobjc-arc -IShared -ITweak $(REVERIE_OBJC_CLASS_METADATA_FLAGS) $(REVERIE_CLIPBOARD_BUILD_FLAG) $(REVERIE_CLIPBOARD_PATH_FLAGS) $(REVERIE_CONFIGURATION_PATH_FLAGS) \
+Reverie_CFLAGS += -fobjc-arc -IShared -ITweak $(REVERIE_OBJC_CLASS_METADATA_FLAGS) $(REVERIE_CLIPBOARD_BUILD_FLAG) $(REVERIE_CLIPBOARD_PATH_FLAGS) \
                   -DSG_CONFIGURATION_FILE_PATH='"$(THEOS_PACKAGE_INSTALL_PREFIX)/var/mobile/Library/Preferences/dev.torrekie.reverie.settings.plist"'
 ifeq ($(REVERIE_LEGACY_ARM64E),1)
 # The modern Darwin module includes C enum syntax unsupported by Clang 10.
@@ -108,7 +106,7 @@ before-package:: $(THEOS_STAGING_DIR)/DEBIAN/control
 		chmod 755 "$$dest"; \
 	done$(ECHO_END)
 ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
-	$(ECHO_NOTHING)sed -e 's/firmware (>= 14\.0)/firmware (>= 15.0)/' -e 's/ws\.hbang\.common (>= 1\.17\.1)/ws.hbang.common (>= 2.0)/' "$(THEOS_STAGING_DIR)/DEBIAN/control" > "$(THEOS_STAGING_DIR)/DEBIAN/control.reverie"$(ECHO_END)
+	$(ECHO_NOTHING)sed 's/firmware (>= 14\.0)/firmware (>= 15.0)/' "$(THEOS_STAGING_DIR)/DEBIAN/control" > "$(THEOS_STAGING_DIR)/DEBIAN/control.reverie"$(ECHO_END)
 	$(ECHO_NOTHING)mv "$(THEOS_STAGING_DIR)/DEBIAN/control.reverie" "$(THEOS_STAGING_DIR)/DEBIAN/control"$(ECHO_END)
 else ifeq ($(REVERIE_LEGACY_ARM64E),1)
 	$(ECHO_NOTHING)sed -e 's/^Package: .*/Package: $(THEOS_PACKAGE_NAME)/' -e 's/^Name: .*/Name: Reverie (iOS 12-13)/' -e 's/firmware (>= 14\.0)/firmware (>= 12.0), firmware (<< 14.0)/' "$(THEOS_STAGING_DIR)/DEBIAN/control" > "$(THEOS_STAGING_DIR)/DEBIAN/control.reverie"$(ECHO_END)

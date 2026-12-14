@@ -1,10 +1,9 @@
 #import "SGConfiguration.h"
 #import <CoreFoundation/CoreFoundation.h>
-#import <Cephei/HBPreferences.h>
 #include <dlfcn.h>
 #include <math.h>
 
-// Keep this distinct from app identifiers: Cephei treats an app's own prefix as container preferences.
+// Settings, the installer and sandboxed readers share the mobile user's non-container domain.
 NSString * const SGPreferencesIdentifier = @"dev.torrekie.reverie.settings";
 NSString * const SGConfigurationKey = @"configuration";
 NSString * const SGPreferencesNotification = @"dev.torrekie.reverie.changed";
@@ -223,89 +222,48 @@ static BOOL SGValidConfiguration(id configuration) {
     return YES;
 }
 
-static HBPreferences *SGCreatePreferencesBackend(NSError **error) {
-    static Class preferencesClass;
-    static NSError *loadError;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        preferencesClass = NSClassFromString(@"HBPreferences");
-#ifdef SG_CEPHEI_FRAMEWORK_PATH
-        if (!preferencesClass) {
-            // Retain the loaded framework for the lifetime of its preferences objects.
-            if (!dlopen(SG_CEPHEI_FRAMEWORK_PATH, RTLD_LAZY | RTLD_LOCAL)) {
-                const char *reason = dlerror();
-                loadError = [NSError errorWithDomain:SGConfigurationErrorDomain code:2
-                    userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:
-                        @"Could not load the Cephei preferences backend: %s", reason ?: "unknown loader error"]}];
-                return;
-            }
-            preferencesClass = NSClassFromString(@"HBPreferences");
-        }
-#endif
-        if (!preferencesClass)
-            loadError = [NSError errorWithDomain:SGConfigurationErrorDomain code:2
-                userInfo:@{NSLocalizedDescriptionKey: @"The Cephei preferences backend is unavailable."}];
-    });
-    if (!preferencesClass) {
-        if (error) *error = loadError;
-        return nil;
-    }
-    HBPreferences *preferences = [(HBPreferences *)[preferencesClass alloc] initWithIdentifier:SGPreferencesIdentifier];
-    if (!preferences && error)
-        *error = [NSError errorWithDomain:SGConfigurationErrorDomain code:2
-            userInfo:@{NSLocalizedDescriptionKey: @"The Cephei preferences backend could not open the settings domain."}];
-    return preferences;
-}
-
 static NSString * const SGSettingsDomainVersionKey = @"settingsDomainVersion";
+static NSString * const SGSettingsDomainVersion = @"1";
 
-static id SGConfigurationInDomain(NSDictionary *values) {
-    id configuration = values[SGConfigurationKey];
-    // Only a response containing the installer marker can confirm a missing key.
-    if (!configuration && [values[SGSettingsDomainVersionKey] isEqual:@"1"]) return @{};
-    return configuration;
-}
-
-static id SGReadConfigurationWithDomainMarker(void) {
+static NSDictionary *SGReadSettingsDomain(void) {
     typedef CFDictionaryRef (*CopyMultipleWithContainer)(CFArrayRef, CFStringRef, CFStringRef, CFStringRef, CFStringRef);
     static CopyMultipleWithContainer copyMultiple;
     static dispatch_once_t once;
     dispatch_once(&once, ^{ copyMultiple = dlsym(RTLD_DEFAULT, "_CFPreferencesCopyMultipleWithContainer"); });
     if (!copyMultiple) return nil;
     NSArray *keys = @[SGConfigurationKey, SGSettingsDomainVersionKey];
-    NSDictionary *values = CFBridgingRelease(copyMultiple((__bridge CFArrayRef)keys,
+    return CFBridgingRelease(copyMultiple((__bridge CFArrayRef)keys,
         (__bridge CFStringRef)SGPreferencesIdentifier, CFSTR("mobile"), kCFPreferencesAnyHost,
         CFSTR("kCFPreferencesNoContainer")));
-    return SGConfigurationInDomain(values);
 }
 
-typedef NS_ENUM(NSUInteger, SGConfigurationReadMode) {
-    SGConfigurationReadRegular,
-    SGConfigurationReadSnapshot,
-    SGConfigurationReadSettings,
-};
+static BOOL SGSetPreference(NSString *key, id value) {
+    typedef void (*SetValueWithContainer)(CFStringRef, CFPropertyListRef, CFStringRef, CFStringRef, CFStringRef, CFStringRef);
+    typedef Boolean (*SynchronizeWithContainer)(CFStringRef, CFStringRef, CFStringRef, CFStringRef);
+    SetValueWithContainer setValue = dlsym(RTLD_DEFAULT, "_CFPreferencesSetValueWithContainer");
+    SynchronizeWithContainer synchronize = dlsym(RTLD_DEFAULT, "_CFPreferencesSynchronizeWithContainer");
+    if (!setValue || !synchronize) return NO;
+    CFStringRef domain = (__bridge CFStringRef)SGPreferencesIdentifier;
+    CFStringRef container = CFSTR("kCFPreferencesNoContainer");
+    setValue((__bridge CFStringRef)key, (__bridge CFPropertyListRef)value,
+             domain, CFSTR("mobile"), kCFPreferencesAnyHost, container);
+    return synchronize(domain, CFSTR("mobile"), kCFPreferencesAnyHost, container);
+}
 
-static NSDictionary *SGReadSavedConfiguration(SGConfigurationReadMode mode, NSError **error) {
-    id object = mode == SGConfigurationReadSettings ? SGReadConfigurationWithDomainMarker() : nil;
-    if (object) {
-        if (!SGValidConfiguration(object)) { SGConfigurationError(error); return nil; }
-        return object;
-    }
-    static HBPreferences *preferences;
-    static NSError *backendError;
-    static dispatch_once_t once;
-    dispatch_once(&once, ^{
-        NSError *error = nil;
-        preferences = SGCreatePreferencesBackend(&error);
-        backendError = error;
-    });
-    // Both supported Cephei versions record objectForKey: in an NSMapTable used
-    // by their main-queue change observer. The domain snapshot bypasses that table.
-    NSDictionary *cepheiDomain = mode == SGConfigurationReadSnapshot ? preferences.dictionaryRepresentation : nil;
-    object = mode == SGConfigurationReadSnapshot ? cepheiDomain[SGConfigurationKey] :
-        [preferences objectForKey:SGConfigurationKey];
+BOOL SGWriteSettingsDomainMarker(void) {
+    return SGSetPreference(SGSettingsDomainVersionKey, SGSettingsDomainVersion);
+}
+
+BOOL SGVerifySettingsDomainMarker(void) {
+    return [SGReadSettingsDomain()[SGSettingsDomainVersionKey] isEqual:SGSettingsDomainVersion];
+}
+
+NSDictionary *SGReadConfigurationWithError(NSError **error) {
+    NSDictionary *domain = SGReadSettingsDomain();
+    id object = domain[SGConfigurationKey];
+    // Only the marker in the same response can distinguish a cleared key from a failed read.
+    if (!object && [domain[SGSettingsDomainVersionKey] isEqual:SGSettingsDomainVersion]) return @{};
     if (!object) {
-        // Cephei can select IPC even when cfprefsd serves this domain directly.
         typedef CFPropertyListRef (*CopyValueWithContainer)(CFStringRef, CFStringRef, CFStringRef, CFStringRef, CFStringRef);
         static CopyValueWithContainer copyValue;
         static dispatch_once_t resolve;
@@ -315,13 +273,8 @@ static NSDictionary *SGReadSavedConfiguration(SGConfigurationReadMode mode, NSEr
                 (__bridge CFStringRef)SGPreferencesIdentifier, CFSTR("mobile"), kCFPreferencesAnyHost,
                 CFSTR("kCFPreferencesNoContainer")));
     }
-    if (!object && mode != SGConfigurationReadSettings) object = SGReadConfigurationWithDomainMarker();
     if (!object) {
-        if (mode != SGConfigurationReadSnapshot) cepheiDomain = preferences.dictionaryRepresentation;
-        object = SGConfigurationInDomain(cepheiDomain);
-    }
-    if (!object) {
-        if (error) *error = backendError ?: [NSError errorWithDomain:SGConfigurationErrorDomain code:2
+        if (error) *error = [NSError errorWithDomain:SGConfigurationErrorDomain code:2
                                            userInfo:@{NSLocalizedDescriptionKey: @"No saved settings were received."}];
         return nil;
     }
@@ -329,11 +282,12 @@ static NSDictionary *SGReadSavedConfiguration(SGConfigurationReadMode mode, NSEr
     return object;
 }
 
-NSDictionary *SGReadConfigurationWithError(NSError **error) { return SGReadSavedConfiguration(SGConfigurationReadRegular, error); }
 NSDictionary *SGReadConfigurationSnapshotWithError(NSError **error) {
-    return SGReadSavedConfiguration(SGConfigurationReadSnapshot, error);
+    return SGReadConfigurationWithError(error);
 }
+
 NSDictionary *SGReadConfiguration(void) { return SGReadConfigurationWithError(NULL); }
+
 NSDictionary *SGReadConfigurationFile(void) {
 #ifdef SG_CONFIGURATION_FILE_PATH
     NSData *data = [NSData dataWithContentsOfFile:@SG_CONFIGURATION_FILE_PATH];
@@ -347,7 +301,7 @@ NSDictionary *SGReadConfigurationFile(void) {
 }
 
 NSDictionary *SGReadConfigurationForSettings(void) {
-    return SGReadSavedConfiguration(SGConfigurationReadSettings, NULL);
+    return SGReadConfiguration();
 }
 
 BOOL SGWriteConfiguration(NSDictionary *configuration, NSError **error) {
@@ -357,12 +311,11 @@ BOOL SGWriteConfiguration(NSDictionary *configuration, NSError **error) {
     if (!data) return NO;
     NSDictionary *snapshot = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:error];
     if (!snapshot) return NO;
-    HBPreferences *preferences = SGCreatePreferencesBackend(error);
-    if (!preferences) return NO;
-    [preferences setObject:snapshot forKey:SGConfigurationKey];
-    NSString *reload = [SGPreferencesIdentifier stringByAppendingString:@"/ReloadPrefs"];
-    CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
-                                         (__bridge CFStringRef)reload, NULL, NULL, true);
+    if (!SGSetPreference(SGConfigurationKey, snapshot)) {
+        if (error) *error = [NSError errorWithDomain:SGConfigurationErrorDomain code:2
+                                           userInfo:@{NSLocalizedDescriptionKey: @"The settings could not be saved."}];
+        return NO;
+    }
     CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
                                          (__bridge CFStringRef)SGPreferencesNotification,
                                          NULL, NULL, true);

@@ -28,7 +28,7 @@ TWEAK_FILTER = "Library/MobileSubstrate/DynamicLibraries/Reverie.plist"
 COMPONENTS = {
     LOADER: ("6", {"CydiaSubstrate"}),
     SENSORS: ("6", {"CydiaSubstrate"}),
-    PREFERENCES: ("6", {"AltList", "Cephei"}),
+    PREFERENCES: ("6", {"AltList"}),
     PRESENTER: ("2", set()),
 }
 PACKAGE_LAYOUTS = {
@@ -97,12 +97,6 @@ def inspect_binary(binary, relative, prefix, minimum, arm64e_caps, otool, nm, ld
             actual = [(kind, path) for kind, path in loads if path.endswith(suffix)]
             require(actual == [("LC_LOAD_DYLIB", expected)],
                     f"{where}: expected a strong dependency on {expected}, found {actual}")
-
-        if relative in {LOADER, PRESENTER}:
-            require(not any(path.endswith("/Cephei.framework/Cephei") for _, path in loads),
-                    f"{where}: Cephei must load only after process selection")
-            backend_path = f"{prefix}/Library/Frameworks/Cephei.framework/Cephei".encode()
-            require(backend_path in binary.read_bytes(), f"{where}: missing layout-specific preferences backend")
 
         if prefix and dependencies:
             framework_rpath = f"{prefix}/Library/Frameworks"
@@ -201,10 +195,9 @@ def inspect_payload(root, layout, otool, nm, ldid, presenter_suffix, staged=None
         require(version.endswith(presenter_suffix), f"expected the {presenter_suffix} version suffix")
     else:
         require("~presenter" not in version, "the presenter candidate and development suffixes require their package mode")
-    cephei_minimum = "2.0" if prefix else "1.17.1"
     required_dependencies = {
         "mobilesubstrate", "preferenceloader", "com.opa334.altlist",
-        f"firmware (>= {minimum})", f"ws.hbang.common (>= {cephei_minimum})",
+        f"firmware (>= {minimum})",
     }
     if layout == "legacy":
         required_dependencies.add("firmware (<< 14.0)")
@@ -283,6 +276,8 @@ def inspect_payload(root, layout, otool, nm, ldid, presenter_suffix, staged=None
     service = PRESENTER_SERVICE.encode() + b"\0"
     require(service in loader, f"{LOADER}: missing clipboard Mach service")
     presenter = (payload / PRESENTER).read_bytes()
+    for option in (b"--write-settings-marker", b"--verify-settings-marker"):
+        require(option + b"\0" in presenter, f"{PRESENTER}: missing installer option {option.decode()}")
     require(origin_path not in presenter and service in presenter,
             f"{PRESENTER}: expected the Mach service without the obsolete socket path")
     if presenter_suffix != "~presenter2":

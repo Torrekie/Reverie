@@ -21,9 +21,8 @@ ReveriePreferences_FILES += ../Shared/SGLocationSampleSupport.m
 ReveriePreferences_FILES += ../Shared/SGAbsoluteAltitudeSupport.m
 ReveriePreferences_FILES += ../Shared/SGAppListSupport.m
 ReveriePreferences_FILES += ../Shared/SGScreenCaptureSupport.m
-ReveriePreferences_FRAMEWORKS = Foundation UIKit CoreGraphics QuartzCore
+ReveriePreferences_FRAMEWORKS = Foundation CoreFoundation UIKit CoreGraphics QuartzCore
 ReveriePreferences_PRIVATE_FRAMEWORKS = Preferences
-ReveriePreferences_EXTRA_FRAMEWORKS = Cephei
 ReveriePreferences_INSTALL_PATH = /Library/PreferenceBundles
 ReveriePreferences_LDFLAGS = -Wl,-install_name,$(THEOS_PACKAGE_INSTALL_PREFIX)$(ReveriePreferences_INSTALL_PATH)/ReveriePreferences.bundle/ReveriePreferences
 

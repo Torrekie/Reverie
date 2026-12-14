@@ -1,11 +1,8 @@
 
 if [ "$1" = configure ]; then
-    hbprefs=@PREFIX@/usr/bin/hbprefs
-    domain=dev.torrekie.reverie.settings
-    # Settings checks this independent key when the domain has no saved rules.
-    "$hbprefs" write "$domain" settingsDomainVersion -string 1
-    version=$("$hbprefs" read "$domain" settingsDomainVersion)
-    if [ "$version" != 1 ]; then
+    presenter=@PREFIX@/usr/libexec/ReverieClipboardPresenter
+    # Read in a fresh process so a cached write cannot satisfy the check.
+    if ! "$presenter" --write-settings-marker || ! "$presenter" --verify-settings-marker; then
         echo "Could not verify the Reverie settings domain." >&2
         exit 1
     fi

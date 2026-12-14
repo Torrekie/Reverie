@@ -273,7 +273,7 @@ static dispatch_block_t SGUpdateClipboardPolicyLocked(void) {
     return [SGClipboardSession updatePolicy:SGClipboardPolicyLocked()];
 }
 
-static BOOL SGRefreshConfiguration(BOOL initial, BOOL domainSnapshot, BOOL *changed) {
+static BOOL SGRefreshConfiguration(BOOL initial, BOOL *changed) {
     dispatch_block_t finish = nil;
     // Serialize reading and publication. A slower in-flight read must not replace
     // a newer effective rule while an original clipboard request is waiting.
@@ -283,7 +283,7 @@ static BOOL SGRefreshConfiguration(BOOL initial, BOOL domainSnapshot, BOOL *chan
         if (SGDirectFileConfiguration) {
             configuration = SGReadConfigurationFile();
         } else {
-            configuration = domainSnapshot ? SGReadConfigurationSnapshotWithError(&error) : SGReadConfigurationWithError(&error);
+            configuration = SGReadConfigurationWithError(&error);
         }
         @synchronized (SGStateLock) {
             if (initial) {
@@ -315,7 +315,7 @@ static void SGPostConfigurationChange(void) {
 }
 
 static void SGReload(BOOL identityChanged) {
-    if (SGRefreshConfiguration(NO, NO, NULL) || identityChanged) SGPostConfigurationChange();
+    if (SGRefreshConfiguration(NO, NULL) || identityChanged) SGPostConfigurationChange();
 }
 
 static void SGPreferencesChanged(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef info) {
@@ -397,13 +397,13 @@ static SGClipboardConsentSession *SGPrepareClipboardConsentSession(UIPasteboard 
         // Install this observer only for a process that actually receives a verified read.
         int token;
         SGClipboardObservesPreferencesOnWorker = notify_register_dispatch(SGPreferencesNotification.UTF8String, &token, worker, ^(int unused) {
-            if (SGRefreshConfiguration(NO, YES, NULL)) dispatch_async(dispatch_get_main_queue(), ^{ SGPostConfigurationChange(); });
+            if (SGRefreshConfiguration(NO, NULL)) dispatch_async(dispatch_get_main_queue(), ^{ SGPostConfigurationChange(); });
         }) == NOTIFY_STATUS_OK;
         if (SGClipboardObservesPreferencesOnWorker) {
             CFNotificationCenterRemoveObserver(CFNotificationCenterGetDarwinNotifyCenter(), &SGPreferencesObserver,
                                                (__bridge CFStringRef)SGPreferencesNotification, NULL);
             BOOL changed = NO;
-            if (SGRefreshConfiguration(NO, YES, &changed) && changed)
+            if (SGRefreshConfiguration(NO, &changed) && changed)
                 dispatch_async(dispatch_get_main_queue(), ^{ SGPostConfigurationChange(); });
         }
         // UIKit batches changes; the worker event also invalidates waits while
@@ -446,7 +446,7 @@ static dispatch_block_t SGRequestClipboardConsent(UIPasteboard *generalBoard, NS
     @synchronized (SGStateLock) {
         needsRefresh = !SGClipboardObservesPreferencesOnWorker || SGConfigurationReadError != nil;
     }
-    if (needsRefresh && !SGRefreshConfiguration(NO, YES, NULL)) {
+    if (needsRefresh && !SGRefreshConfiguration(NO, NULL)) {
         completion(SGClipboardConsentCancelled);
         return nil;
     }
@@ -462,7 +462,7 @@ static dispatch_block_t SGRequestClipboardConsent(UIPasteboard *generalBoard, NS
             // The presenter may cancel because it already sees a new saved rule.
             // Publish that rule before applying any reply to the old question.
             dispatch_async(worker, ^{
-                answer(SGRefreshConfiguration(NO, YES, NULL) ? choice : SGClipboardConsentCancelled);
+                answer(SGRefreshConfiguration(NO, NULL) ? choice : SGClipboardConsentCancelled);
             });
         });
     };
@@ -822,7 +822,7 @@ static void SGLoadSensorSupport(SGWebContentSensors scope) {
     if (scope != SGWebContentSensorsMedia && SGObservePreferences()) {
         // Explicit rules and legacy WebContent can select a process after its first read.
         // Catch changes made before the observer was registered, before installing hooks.
-        SGRefreshConfiguration(NO, NO, NULL);
+        SGRefreshConfiguration(NO, NULL);
     }
     if (scope != SGWebContentSensorsMedia) {
         @synchronized (SGStateLock) {
@@ -1035,7 +1035,7 @@ __attribute__((constructor)) static void SGInitialize(void) {
         } else {
             SGObservePreferences();
         }
-        SGRefreshConfiguration(YES, NO, NULL);
+        SGRefreshConfiguration(YES, NULL);
         if (![SGConfiguration[@"enabled"] boolValue]) {
             SGSetSensorLoadState(@"notSelected");
             return;
@@ -1068,7 +1068,7 @@ __attribute__((constructor)) static void SGInitialize(void) {
             SGConfiguration[@"applications"][SGWebContentBundleID] || SGConfiguration[@"processes"][SGWebContentExecutable])) {
             BOOL installed = SGInstallWebMediaHost();
             // A WebContent-only rule can select this publisher without selecting its Apple host.
-            if (installed && SGObservePreferences()) SGRefreshConfiguration(NO, NO, NULL);
+            if (installed && SGObservePreferences()) SGRefreshConfiguration(NO, NULL);
             SGRegisterModule(@"webMediaHost", installed ? @"partial" : @"unavailable",
                              installed ? @[@"Scoped WebKit bootstrap support"] : @[]);
         }
@@ -1079,7 +1079,7 @@ __attribute__((constructor)) static void SGInitialize(void) {
         if (scope == SGProcessScopeSystemService && !appBundle) {
             // Do not install sensor hooks on a system service's constructor stack.
             dispatch_async(dispatch_get_main_queue(), ^{
-                SGRefreshConfiguration(NO, NO, NULL);
+                SGRefreshConfiguration(NO, NULL);
                 if (SGConfigurationAppliesToProcess(SGConfiguration, SGBundleID, SGContainingApplicationID,
                                                      SGProcessRulePath, SGApplication))
                     SGLoadSensorSupport(SGWebContentSensorsNone);

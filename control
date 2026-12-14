@@ -6,4 +6,4 @@ Description: Choose what apps can learn from your device.
 Maintainer: Torrekie <31795847+Torrekie@users.noreply.github.com>
 Author: Torrekie <31795847+Torrekie@users.noreply.github.com>
 Section: Tweaks
-Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.opa334.altlist, ws.hbang.common (>= 1.17.1)
+Depends: firmware (>= 14.0), mobilesubstrate, preferenceloader, com.opa334.altlist

@@ -37,10 +37,13 @@ FOUNDATION_EXPORT NSDictionary *SGReadConfiguration(void);
 FOUNDATION_EXPORT NSDictionary *SGReadConfigurationWithError(NSError **error);
 // Settings can start with no overrides when it can read the installed settings domain.
 FOUNDATION_EXPORT NSDictionary *SGReadConfigurationForSettings(void);
-// Read the same saved configuration without mutating Cephei's main-thread observer state.
+// Used by the clipboard service and readers that cannot wait for the main queue.
 FOUNDATION_EXPORT NSDictionary *SGReadConfigurationSnapshotWithError(NSError **error);
-// Success means the validated snapshot was submitted to Cephei, not an IPC or disk acknowledgement.
+// Notify readers only after the settings domain has synchronized.
 FOUNDATION_EXPORT BOOL SGWriteConfiguration(NSDictionary *configuration, NSError **error);
+// Installation verifies the marker in a separate process without replacing any saved rules.
+FOUNDATION_EXPORT BOOL SGWriteSettingsDomainMarker(void);
+FOUNDATION_EXPORT BOOL SGVerifySettingsDomainMarker(void);
 FOUNDATION_EXPORT BOOL SGConfigurationAppliesToProcess(NSDictionary *configuration, NSString *bundleID,
     NSString *containingApplicationID, NSString *executablePath, BOOL application);
 // Effective policy retains the system's original authorization state.

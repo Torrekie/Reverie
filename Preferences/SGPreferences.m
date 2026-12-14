@@ -143,8 +143,7 @@ static void SGShowError(UIViewController *controller, NSString *message) {
     [controller presentViewController:alert animated:YES completion:nil];
 }
 
-// Cephei may return no value for an existing key. A prior snapshot is for
-// display only; every edit still starts with a fresh read.
+// A prior snapshot is for display only. Every edit starts with a fresh read.
 static NSDictionary *SGLastPanelConfiguration;
 
 static NSDictionary *SGReadPanelConfiguration(void) {
